@@ -1,4 +1,6 @@
 # Automated testing
+# main.py cleanup (router per resource)
+# better controller division (controller per resource instead of host/client)
 # User Gif upload (television antenna?)
 # Track slowest voter
 # Like this gif (unlimited amount of times)

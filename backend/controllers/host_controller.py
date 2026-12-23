@@ -8,7 +8,6 @@ from models.game import Game
 from models.gift import Gift, GiftDTO
 from models.vote import Vote
 from models.round import Round
-from entities.enums import UserPhase
 from entities.exceptions import OngoingRoundException, InvalidRoundException, InvalidClaimException
 from flask import g
 
@@ -32,10 +31,12 @@ def new_round() -> None:
 def get_round_progress() -> dict[str, str | Any]:
     game: Game = g.game
 
-    players: list[UserDTO] = [UserDTO.from_model(player, g.role) for player in game.get_players()]
+    players: list[User] = sorted(game.get_players(), key=lambda player: player.name)
+
+    DTO_players: list[UserDTO] = [UserDTO.from_model(player, g.role) for player in players]
     gift: Gift | None = game.gifts.get(game.current_round().gift_id, None)
 
-    return {"players": sorted(players, key=lambda player: player.name), "gift": GiftDTO.from_model(gift) if gift else None, "invalid": game.is_round_invalid()}
+    return {"players": DTO_players, "gift": GiftDTO.from_model(gift) if gift else None, "invalid": game.is_round_invalid()}
 
 def reset_round() -> None:
     cache: Cache = Cache.get_instance()

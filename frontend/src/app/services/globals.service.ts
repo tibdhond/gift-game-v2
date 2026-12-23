@@ -20,7 +20,7 @@ export class GlobalsService {
     );
 
     private host$: Observable<string> = this.utilService.getIp().pipe(
-        map(ip => `http://${ip}:5000`),
+        map(ip => `https://${ip}:5000`),
         take(1),
         shareReplay(1)
     );

@@ -16,13 +16,15 @@ def new_game() -> Game:
 
     return game
 
-def assign_host_token(game_id: str):
+def assign_host_token(game_id: str, current_token: str | None):
     cache: Cache = Cache.get_instance()
 
     game: Game = cache.get_game(game_id)
     if game.host_token == '':
         game.host_token = new_token()
         cache.store_game(game)
+        return game
+    elif current_token is not None and current_token == game.host_token:
         return game
     raise GameHasHostException
 

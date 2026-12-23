@@ -21,7 +21,7 @@ def login(game_id: str, name: str) -> User:
     game: Game = cache.get_game(game_id)
 
     user: User | None = game.get_user(name)
-    
+
     if user is None:
         user = User(name)
         user.token = new_token()

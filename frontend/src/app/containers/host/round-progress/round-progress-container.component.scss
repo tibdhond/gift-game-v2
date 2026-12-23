@@ -422,6 +422,32 @@
     animation-delay: calc(var(--sway-d, 0) * 1s); // nothing to wait for when the page opened mid-round
 }
 
+.no-gift {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 30rem;
+    width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    top: 5vh;
+
+    & > * {
+        width: 100%;
+    }
+
+    .slot {
+
+        margin-left: auto;
+        margin-right: auto;
+
+        --post-size: 20rem;
+        .board {
+            transform: none;
+        }
+    }
+}
+
 @keyframes sway {
 
     0%,

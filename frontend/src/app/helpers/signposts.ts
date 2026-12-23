@@ -65,21 +65,7 @@ export function layoutSignposts(players: Player[], salt: string): SignpostLayout
     const centred = (count: number, i: number) => `${1 + (horizontal - count) + 2 * i} / span 2`;
     const fromBottom = (i: number) => `${2 * vertical - 2 * i - 1} / span 2`;
 
-    const slot = (player: Player, position: Partial<SignpostSlot>): SignpostSlot => {
-        const rand = random(hash(`${salt}|${player.id}`));
-        const direction = rand() < 0.5 ? -1 : 1;
-        return {
-            player,
-            k: direction * (0.4 + 0.6 * rand()),   // never close to 0, so every lean is visible
-            t: rand(),
-            shape: Math.floor(rand() * SHAPES),
-            ...position,
-            snowSize: rand(),
-            snowShift: rand(),
-            swayPeriod: rand(),
-            swayPhase: rand(),
-        };
-    };
+    const slot = (player: Player, position: Partial<SignpostSlot>): SignpostSlot => playerToSignPostSlot(player, salt, position);
 
     const edges: SignpostEdge[] = [
         { name: 'bottom', cells: horizontal * 2, slots: bottom.map((p, i) => slot(p, { gridColumn: centred(bottom.length, i) })) },
@@ -109,5 +95,21 @@ function random(seed: number): () => number {
         let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
         t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+export function playerToSignPostSlot(player: Player, salt: string, position?: Partial<SignpostSlot>): SignpostSlot {
+    const rand = random(hash(`${salt}|${player.id}`));
+    const direction = rand() < 0.5 ? -1 : 1;
+    return {
+        player,
+        k: direction * (0.4 + 0.6 * rand()),   // never close to 0, so every lean is visible
+        t: rand(),
+        shape: Math.floor(rand() * SHAPES),
+        ...position,
+        snowSize: rand(),
+        snowShift: rand(),
+        swayPeriod: rand(),
+        swayPhase: rand(),
     };
 }

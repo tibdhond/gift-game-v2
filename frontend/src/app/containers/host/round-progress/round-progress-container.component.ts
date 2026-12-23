@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable, Subject, combineLatest, distinctUntilChang
 import { Player, RoundProgress, UserPhase } from 'src/app/entities/entities';
 import { HostService } from 'src/app/services/host.service';
 import { BaseGameContainer } from '../../base-game-container.component';
-import { layoutSignposts, SignpostEdge, SignpostLayout, SignpostSlot } from 'src/app/helpers/signposts';
+import { layoutSignposts, playerToSignPostSlot, SignpostEdge, SignpostLayout, SignpostSlot } from 'src/app/helpers/signposts';
 import { EyePost } from 'src/app/components/animated-eyes/animated-eyes.component';
 
 @Component({
@@ -15,6 +15,7 @@ import { EyePost } from 'src/app/components/animated-eyes/animated-eyes.componen
 export class RoundProgressContainerComponent extends BaseGameContainer implements OnInit, OnDestroy {
     public gift$!: Observable<string | undefined>;
     public players$!: Observable<Player[]>;
+    public giftOpener$!: Observable<SignpostSlot | undefined>;
     public invalid$: BehaviorSubject<boolean> = new BehaviorSubject(false);
     public finished$: BehaviorSubject<boolean> = new BehaviorSubject(false);
 
@@ -51,10 +52,6 @@ export class RoundProgressContainerComponent extends BaseGameContainer implement
 
         const progress$: Observable<RoundProgress> = interval(3000).pipe(
             startWith(null),
-            switchMap(() => this.invalid$.pipe(
-                filter(invalid => !invalid),
-                distinctUntilChanged(),
-            )),
             switchMap(() => this.gameId$),
             switchMap(gameId => this.hostService.getRoundProgress(gameId)),
             tap(result => {
@@ -81,6 +78,12 @@ export class RoundProgressContainerComponent extends BaseGameContainer implement
 
         this.players$ = progress$.pipe(
             map(progress => progress.players),
+            shareReplay(1)
+        );
+
+        this.giftOpener$ = this.players$.pipe(
+            map(players => players.find(player => player.phase === UserPhase.GIFT_OPENING)),
+            map(player => player ? playerToSignPostSlot(player, player.id) : undefined),
             shareReplay(1)
         );
 

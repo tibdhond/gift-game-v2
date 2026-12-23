@@ -78,9 +78,25 @@
 
 
     <ng-template #noGift>
-        <div class="center">
+        <div class="no-gift">
             <app-tag-card class="description-card" accent="#d9a441">
-                <p class="lead">Het pakje is nog niet geopend.</p>
+                <ng-container *ngIf="giftOpener$ | async as slot">
+                    <p class="lead">Het is aan</p>
+                    <div class="slot no-sway" role="img"
+                        [attr.aria-label]="slot.player.name"
+                        [class.voted]="true" [style.--k]="slot.k" [style.--t]="slot.t"
+                        [attr.data-post-id]="slot.player.id" [class.arrived]="true">
+                            <div class="board">
+                                <div class="face" [ngClass]="'shape-' + slot.shape">
+                                    <app-player-image [avatarPath]="slot.player.avatarPath"
+                                        [bordered]="true"></app-player-image>
+                                    <span class="name">{{ slot.player.name }}</span>
+                                </div>
+                                <div class="snow" aria-hidden="true"></div>
+                            </div>
+                    </div>
+                    <p class="lead">om een pakje te openen</p>
+                </ng-container>
             </app-tag-card>
         </div>
     </ng-template>

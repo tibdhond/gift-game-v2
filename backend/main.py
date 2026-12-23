@@ -154,7 +154,8 @@ def get_gift_image(gift_id: str):
 @app.route('/api/<string:game_id>/token', methods=['GET'])
 def get_host_token(game_id: str):
     try:
-        game: Game = shared.assign_host_token(game_id)
+        current_token: str | None = request.cookies.get(f"host_{game_id}", "")
+        game: Game = shared.assign_host_token(game_id, current_token)
 
         resp = make_response({ "game_id": game.id }, 201)
         return set_auth_cookie(resp, f"host_{game.id}", game.host_token)
@@ -179,7 +180,7 @@ def new_round():
         host.new_round()
         return make_response('', 201)
     except InvalidRoundException as e:
-        return make_response(errCode="InvalidRound", message="You cannot start a new round while the current round is invalid. Reset the round to continue.", status=403)
+        return make_error(errCode="InvalidRound", message="You cannot start a new round while the current round is invalid. Reset the round to continue.", status=403)
     except OngoingRoundException as e:
         return make_error(errCode="ERoundOngoing", message="You cannot start a new round while the current round is underway. Finish the round to continue.", status=403)
     except Exception as e:
