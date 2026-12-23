@@ -193,7 +193,7 @@ def get_claim(claim_id: str) -> ClaimDTO:
 
     claim: Claim = game.get_claim(claim_id)
 
-    if Claim is None or claim.get_time_delta() > CLAIM_STATE_TIMEOUTS[claim.get_state()]:
+    if claim is None or claim.get_time_delta() > CLAIM_STATE_TIMEOUTS[claim.get_state()]:
         raise InvalidClaimException
 
     return ClaimDTO.from_model(claim)

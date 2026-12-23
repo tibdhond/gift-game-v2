@@ -73,7 +73,7 @@ class Claim():
         return self.__token
 
     def refresh_token(self) -> None:
-        self.token = new_token()
+        self.__token = new_token()
         self.__key = ''.join(choices(string.ascii_uppercase + string.digits, k=4))
         self.__last_modified = datetime.now()
 
