@@ -31,7 +31,7 @@ export class PlayersContainerComponent extends BaseGameContainer implements OnIn
         super.ngOnInit();
 
         this.host$ = this.utilService.getIp().pipe(
-            map(ip => `http://${ip}:5000`),
+            map(ip => `https://${ip}:5000`),
             take(1),
             shareReplay(1)
         );

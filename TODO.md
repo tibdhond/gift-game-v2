@@ -1,3 +1,5 @@
+# Fix Gifts not initialised when users are created
+# Overview gifts after first round
 # Automated testing
 # main.py cleanup (router per resource)
 # better controller division (controller per resource instead of host/client)
